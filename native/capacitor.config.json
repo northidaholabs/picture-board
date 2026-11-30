@@ -1,0 +1,8 @@
+{
+  "appId": "com.northidaholabs.board",
+  "appName": "Picture board",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#D9F0FF"
+  }
+}
