@@ -1,4 +1,4 @@
-import { MORE } from './art.js?v=1';
+import { MORE } from './art.js?v=2';
 // Built-in pictures, drawn in flat colour in a 100 x 100 box and shown on a white card, and the family's own photos,
 // which are cropped here in the browser and kept in this device's IndexedDB. They are never uploaded.
 export const PICTURES = {

@@ -1,7 +1,7 @@
 // Boards, links, backups and the run through a board. No page code in here, so it can be tested on its own.
 // A board: { id, name, steps: [{ p: picture, n?: own words, t?: timer seconds }] }
 // A run:   { board, steps (a copy, so today's changes don't change the board), at, day, touched }
-import { PICTURES, isOwn } from './pictures.js?v=1';
+import { PICTURES, isOwn } from './pictures.js?v=2';
 
 export const MAX_STEPS = 10, MAX_BOARDS = 40, TIMES = [0, 60, 120, 180, 300, 600, 900, 1200, 1800];
 export const newId = () => 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);

@@ -1,12 +1,14 @@
 // Picture board: the screens, sound and settings. Boards and runs live in board.js, pictures in pictures.js and art.js.
-import * as B from './board.js?v=1';
-import { createClock, clockText } from './clock.js?v=1';
-import { SHELVES } from './art.js?v=1';
-import { PICTURES, loadPhotos, addPhoto, putPhoto, allPhotos, removePhoto, ownKeys, hasPicture, pictureName, pictureSvg, animalArt, ANIMALS, isOwn, MAX_PHOTOS } from './pictures.js?v=1';
-import { chime, noise, cheer, step, softStep, back, calm, hush, loadRecordings } from './sound.js?v=1';
+import * as B from './board.js?v=2';
+import { createClock, clockText } from './clock.js?v=2';
+import { SHELVES } from './art.js?v=2';
+import { PICTURES, loadPhotos, addPhoto, putPhoto, allPhotos, removePhoto, ownKeys, hasPicture, pictureName, pictureSvg, animalArt, ANIMALS, isOwn, MAX_PHOTOS } from './pictures.js?v=2';
+import { chime, noise, cheer, step, softStep, back, calm, hush, loadRecordings } from './sound.js?v=2';
 
 const SITE = 'https://board.northidaholabs.com/';   // links copied in an app point here
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+if (NATIVE) document.documentElement.classList.add('native');
+const plugin = name => (NATIVE && window.Capacitor.Plugins && window.Capacitor.Plugins[name]) || null;
 const $ = id => document.getElementById(id);
 const child = $('child'), gate = $('gate'), settings = $('settings'), editor = $('editor'), picker = $('picker'), root = document.documentElement;
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -107,7 +109,8 @@ function drawTime() {
 }
 let lock = null;
 async function awake() {
-  const want = myClock.phase === 'running' && !document.hidden;
+  const want = myClock.phase === 'running' && !document.hidden, k = plugin('KeepAwake');
+  if (k) { (want ? k.keepAwake() : k.allowSleep()).catch(() => {}); return; }
   try {
     if (want && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
     else if (!want && lock) { const l = lock; lock = null; await l.release(); }
@@ -244,7 +247,7 @@ $('print').addEventListener('click', () => {
   const b = board(), n = b.steps.length;
   const cols = n <= 2 ? 2 : n <= 4 ? 2 : 3;
   $('paper').innerHTML = `<h1>${esc(b.name)}</h1><ol style="--cols:${cols};--max:${n <= 2 ? 120 : n <= 4 ? 80 : n <= 6 ? 62 : n <= 9 ? 46 : 27}mm;--fs:${n <= 4 ? 20 : 15}pt">${b.steps.map((st, i) => `<li>${pictureSvg(pic(st.p))}${esc(nameOf(st))}${n > 2 ? `<div class="n">${i + 1}</div>` : ''}</li>`).join('')}</ol>`;
-  window.print();
+  if (plugin('Paper')) plugin('Paper').print({ name: b.name }).catch(() => {}); else window.print();
 });
 $('copy').addEventListener('click', () => {
   const l = `${NATIVE && SITE ? SITE : location.origin + location.pathname}#${B.toLink(board())}`;
@@ -253,6 +256,12 @@ $('copy').addEventListener('click', () => {
   if (navigator.clipboard) navigator.clipboard.writeText(l).then(() => { $('copy').textContent = 'Copied'; }).catch(fall); else fall();
 });
 $('save-file').addEventListener('click', () => {
+  const paper = plugin('Paper');   // in the app, Android asks where to put it
+  if (paper) {
+    paper.save({ name: 'picture-boards.json', text: B.toBackup(boards, allPhotos()) })
+      .then(r => { $('file-note').textContent = r.saved ? 'Saved.' : 'Not saved.'; }).catch(() => { $('file-note').textContent = 'That could not be saved.'; });
+    return;
+  }
   const a = document.createElement('a'), u = URL.createObjectURL(new Blob([B.toBackup(boards, allPhotos())], { type: 'application/json' }));
   a.href = u; a.download = 'picture-boards.json'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 10000);
   $('file-note').textContent = 'Saved to your downloads.';
@@ -364,4 +373,7 @@ window.addEventListener('hashchange', () => { if (!child.hidden) takeLink(); });
 load();
 loadRecordings();
 loadPhotos().then(() => { saveBoards(); takeLink(); beat(); if (!B.isDone(run)) saveRun(); render(); awake(); });
+// The phone's back button closes what is open. It never leaves a board that has been started and not finished.
+plugin('App')?.addListener('backButton', () => { if (!goBack() && (B.isDone(run) || (run.at === 0 && myClock.phase !== 'running'))) plugin('App').minimizeApp(); });
+// The app already has its files on the phone, so only the website needs the offline copy.
 if (!NATIVE && 'serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});

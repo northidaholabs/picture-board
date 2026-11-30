@@ -134,6 +134,10 @@ legend + * { clear: both; }
 .file:focus-within { outline: 3px solid var(--shape); outline-offset: 3px; }
 
 
+/* Android app only. Some Android drawing leaves old pictures behind when part of a screen changes. Each of these is made
+   new at every step, so with a layer of its own it is always drawn from nothing. */
+.native :is(#stage > *, #strip li, #foot button, .bar button, .time i) { will-change: transform; }
+
 /* ---------- Boards and the editor ---------- */
 input[type="text"] { min-height: 48px; min-width: 0; padding: 8px 12px; background: var(--bg); border: 2px solid var(--soft); border-radius: 12px; }
 #e-name, #link { width: 100%; }
