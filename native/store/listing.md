@@ -13,7 +13,7 @@ Picture Board for Kids
 **Short description** (limit 80)
 
 ```
-First-then and picture schedules. Own photos, printing, nothing collected.
+First-then boards and picture schedules. The app collects nothing.
 ```
 
 **Full description** (limit 4,000)
@@ -26,7 +26,7 @@ One big picture shows what to do now. Beside it is what comes next. Press the ti
 FOR KIDS
 • Two pictures, or up to ten steps in order
 • Six animals to ride along: frog, cat, puffer fish, penguin, bunny and a one-eyed monster
-• Nothing to read
+• No reading needed: the words under the pictures can be turned off
 • If the plan changes, the new picture appears with the old one crossed out
 
 FOR GROWN-UPS
@@ -45,7 +45,7 @@ No accounts, no ads, no tracking, no in-app purchases. The app has no internet p
 GOOD TO KNOW
 Boards live only on this phone, so save a file now and then. A step's timer may not ring while the phone is locked or another app is open.
 
-Made by North Idaho Labs in Moscow, Idaho.
+Made by North Idaho Labs.
 ```
 
 **Release notes for 1.0**
@@ -66,9 +66,11 @@ Taken in a browser at phone size from the website's files, so there's no Android
 
 ## Store settings and policy forms
 
-- **App or game:** App. **Free or paid:** Jim decides (Google Play never lets a free app become paid later).
-- **Category:** Parenting or Education. **Website:** https://board.northidaholabs.com/
-- **Contact email:** required and shown publicly. Use a project address, not a personal one.
+- **App or game:** App
+- **Price:** Free
+- **Category:** Parenting
+- **Contact email:** contact@northidaholabs.com
+- **Website:** https://board.northidaholabs.com
 - **Privacy policy:** `https://board.northidaholabs.com/privacy.html` (covers the website and the app). The app's own copy is `native/privacy-app.html`.
 - **App access:** everything works without signing in. **Ads:** none. **Content rating:** "All other app types", no to everything. **Target audience:** 5 and under, 6 to 8, 9 to 12 (Families policy). **Data safety:** no data collected or shared. **Health apps:** not a health app.
 
